@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sistema de Registro de Solicitudes de Soporte</title>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:white
+}
+
+/* HEADER */
+
+.header{
+    background:red;
+    color:white;
+    padding:18px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.titulo{
+    font-size:24px;
+    font-weight:600;
+}
+
+.soporte{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.soporte i{
+    font-size:24px;
+}
+
+/* CONTENIDO */
+
+.container{
+    display:grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap:20px;
+    padding:20px;
+}
+
+/* TARJETAS */
+
+.card{
+    background:rgb(250, 108, 108);
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(33, 17, 17, 0.08);
+}
+
+.card-title{
+    color:#891616;
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+/* FORMULARIO */
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:500;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d8dce5;
+    border-radius:8px;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+.botones{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.btn{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:#780529;
+    color:white;
+}
+
+.btn-secondary{
+    background:#f1f3f7;
+}
+
+.alerta{
+    margin-top:15px;
+    background:#d1f5de;
+    color:#5d0606;
+    padding:12px;
+    border-radius:8px;
+    display:none;
+}
+
+/* TABLA */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#560202;
+    color:white;
+}
+
+th{
+    padding:12px;
+    text-align:left;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ececec;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.hardware{
+    background:#dfeaff;
+    color:#8e0359;
+}
+
+.software{
+    background:#dff7e8;
+    color:#4f0407;
+}
+
+.redes{
+    background:#efe3ff;
+    color:#6403a4;
+}
+
+.seguridad{
+    background:#fff1d8;
+    color:#d48c00;
+}
+
+.btn-delete{
+    background:#fff0f0;
+    color:#c26f77;
+    border:none;
+    padding:8px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.info{
+    margin-top:15px;
+    background:#edf4ff;
+    color:#a888cf;
+    padding:12px;
+    border-radius:8px;
+}
+
+/* FOOTER */
+
+footer{
+    background:red;
+    color:white;
+    padding:15px;
+    text-align:center;
+    margin-top:20px;
+}
+
+@media(max-width:900px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .titulo{
+        display:none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        TeslaSys Chile
+    </div>
+
+    <div class="titulo">
+        Sistema de Registro de Solicitudes de Soporte
+    </div>
+
+    <div class="soporte">
+        <i class="fa-solid fa-headset"></i>
+        <span>Soporte TI</span>
+    </div>
+
+</header>
+
+<div class="container">
+
+    <!-- FORMULARIO -->
+
+    <div class="card">
+
+        <div class="card-title">
+            <i class="fa-solid fa-file-circle-plus"></i>
+            Nueva Solicitud de Soporte
+        </div>
+
+        <form id="formulario">
+
+            <div class="form-group">
+                <label>Nombre del colaborador</label>
+                <input type="text" id="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="correo" required>
+            </div>
+
+            <div class="form-group">
+                <label>Área de trabajo</label>
+                <input type="text" id="area" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de solicitud</label>
+
+                <select id="tipo">
+                    <option>Hardware</option>
+                    <option>Software</option>
+                    <option>Redes</option>
+                    <option>Seguridad</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción del problema</label>
+                <textarea id="descripcion"></textarea>
+            </div>
+
+            <div class="botones">
+                <button type="submit" class="btn btn-primary">
+                    Registrar Solicitud
+                </button>
+
+                <button type="reset" class="btn btn-secondary">
+                    Limpiar Formulario
+                </button>
+            </div>
+
+        </form>
+
+        <div class="alerta" id="mensaje">
+            ✔️ Solicitud registrada correctamente.
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="card">
+
+        <div class="card-title">
+            <i class="fa-solid fa-list"></i>
+            Solicitudes Registradas
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nombre</th>
+                    <th>Correo electrónico</th>
+                    <th>Área</th>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaSolicitudes">
+
+                <tr>
+                    <td>1</td>
+                    <td>Jorge Quezada</td>
+                    <td>jorge.quezada@correo.cl</td>
+                    <td>Operaciones</td>
+                    <td><span class="badge hardware">Redes</span></td>
+                    <td>No hay acceso a internet</td>
+                    <td><button class="btn-delete"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                    <td>2</td>
+                    <td>Anahi Sandoval</td>
+                    <td>anahi.sandoval@correo.cl</td>
+                    <td>RRHH</td>
+                    <td><span class="badge hardware">Software</span></td>
+                    <td>Error al abrir aplicaciones de office</td>
+                    <td><button class="btn-delete"><i class="fa-solid fa-trash"></i></button></td>
+                <tr>
+                    <td>3</td>
+                    <td>Pablo Rubio</td>
+                    <td>pablo.rubio@correo.cl</td>
+                    <td>Marketing</td>
+                    <td><span class="badge hardware">Seguirdad</span></td>
+                    <td>Bloqueo de cuenta de usuario</td>
+                    <td><button class="btn-delete"><i class="fa-solid fa-trash"></i></button></td>
+                <tr>
+                    <td>4</td>
+                    <td>Benjamín Aguirre</td>
+                    <td>benjamin.aguirre@correo.cl</td>
+                    <td>Finanzas</td>
+                    <td><span class="badge hardware">Hardware</span></td>
+                    <td>No enciende equipo de escritorio</td>
+                    <td><button class="btn-delete"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+            </tbody>
+
+        </table>
+
+        <div class="info">
+            Total de solicitudes registradas:
+            <span id="total">1</span>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    TeslaSys Chile - Área de Soporte TI
+</footer>
+
+<script>
+
+const formulario = document.getElementById("formulario");
+const tabla = document.getElementById("tablaSolicitudes");
+const total = document.getElementById("total");
+const mensaje = document.getElementById("mensaje");
+
+let contador = 1;
+
+formulario.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    contador++;
+
+    const nombre = document.getElementById("nombre").value;
+    const area = document.getElementById("area").value;
+    const tipo = document.getElementById("tipo").value;
+    const descripcion = document.getElementById("descripcion").value;
+
+    let clase = tipo.toLowerCase();
+
+    const fila = `
+    <tr>
+        <td>${contador}</td>
+        <td>${nombre}</td>
+        <td>${area}</td>
+        <td>
+            <span class="badge ${clase}">
+                ${tipo}
+            </span>
+        </td>
+        <td>${descripcion}</td>
+        <td>
+            <button class="btn-delete">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </td>
+    </tr>
+    `;
+
+    tabla.innerHTML += fila;
+
+    total.innerText = contador;
+
+    mensaje.style.display = "block";
+
+    setTimeout(()=>{
+        mensaje.style.display = "none";
+    },3000);
+
+    formulario.reset();
+});
+
+tabla.addEventListener("click", function(e){
+
+    if(e.target.closest(".btn-delete")){
+
+        e.target.closest("tr").remove();
+
+        total.innerText =
+        document.querySelectorAll("#tablaSolicitudes tr").length;
+    }
+
+});
+
+</script>
+
+</body>
+</html>
